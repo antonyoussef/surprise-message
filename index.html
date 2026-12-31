@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رسالة لمريم</title>
+<meta name="claude:search" content="رسالة رومانسية بالعربي في ظرف بيتفتح باللمس، ويظهر جواها جواب سطر ورا سطر مع قلوب طايرة. Romantic Arabic love letter in an envelope that opens.">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f9dfe3;--ink:#5a0f2e;--env:#c8415e;--fold:#dc5a75;--back:#9c2743;--paper:#fffaf4;--pink:#d94a70}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#2a0a1b;--ink:#ffe6ec;--env:#a82c4a;--fold:#c03c5c;--back:#7c1c36;--paper:#3d1128;--pink:#ff7d9d}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#2a0a1b;--ink:#ffe6ec;--env:#a82c4a;--fold:#c03c5c;--back:#7c1c36;--paper:#3d1128;--pink:#ff7d9d}
+html{height:100%;background:var(--bg)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:"Aref Ruqaa",serif;display:flex;text-align:center;overflow-x:hidden}
+main{margin:auto;padding:24px 16px;display:flex;flex-direction:column;align-items:center}
+h1{font-size:2rem;margin:0 0 56px}
+.env{position:relative;width:min(300px,86vw);height:200px;border:0;padding:0;background:var(--back);border-radius:8px;cursor:pointer;font:inherit;perspective:800px}
+.env>span{position:absolute}
+.front{inset:0;background:var(--env);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:0 0 8px 8px}
+.flap{top:0;left:0;right:0;height:62%;background:var(--fold);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s}
+.seal{top:38%;left:0;right:0;font-size:3rem;animation:beat 1.4s ease-in-out infinite}
+.to{bottom:10px;left:0;right:0;color:#fff;font-size:1.5rem}
+.env.open .flap{transform:rotateX(180deg)}
+.env.open .seal{display:none}
+.env:focus-visible{outline:3px solid var(--ink);outline-offset:8px}
+article{position:relative;z-index:1;background:var(--paper);border:1px solid var(--pink);outline:1px solid var(--pink);outline-offset:-9px;border-radius:6px;padding:32px 24px;max-width:22em;font-size:1.35rem;line-height:2}
+[hidden]{display:none!important}
+article p{margin:0 0 14px;animation:show 1s both}
+.heart{position:fixed;bottom:-30px;color:var(--pink);opacity:.55;pointer-events:none;animation:rise linear infinite}
+@keyframes beat{50%{transform:scale(1.18)}}
+@keyframes show{from{opacity:0;transform:translateY(10px)}}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.heart{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title">فيه جواب ليكي يا مريم</h1>
+  <button class="env" id="env" aria-label="افتحي الجواب">
+    <span class="flap"></span><span class="front"></span><span class="seal">💗</span><span class="to">دوسي وافتحيه</span>
+  </button>
+  <article id="letter" hidden>
+    <p><b>مريم،</b></p>
+    <p>مع سنة جديدة، حبيت أقولك إنك أحلى حاجة في حياتي.</p>
+    <p>وجودك بيخلي اليوم العادي يوم يستاهل يتحكي، وضحكتك بتطمّن قلبي أكتر من أي كلام.</p>
+    <p>لو ليا أمنية واحدة في 2027، فهي إني أفضل جنبك، أسمعك، وأشاركك فرحتك وتعبك.</p>
+    <p>إنتي أهم حد عندي، ولو الأيام رجعت بيا هختارك تاني.</p>
+    <p>كل سنه وانت احلى حاجه ف حياتي ♥️<br><span dir="ltr">Marioma ♥️</span></p>
+  </article>
+</main>
+<script>
+const env=document.getElementById('env');
+env.onclick=()=>{
+  env.classList.add('open');
+  setTimeout(()=>{
+    env.hidden=document.getElementById('title').hidden=true;
+    const l=document.getElementById('letter');
+    l.querySelectorAll('p').forEach((p,i)=>p.style.animationDelay=i*1.1+'s');
+    l.hidden=false;
+  },900);
+};
+for(let i=0;i<18;i++){
+  const h=document.createElement('span');
+  h.className='heart';h.textContent='❤';h.setAttribute('aria-hidden','true');
+  h.style.cssText=`left:${Math.random()*95}vw;font-size:${10+Math.random()*18}px;animation-duration:${8+Math.random()*9}s;animation-delay:-${Math.random()*16}s`;
+  document.body.append(h);
+}
+</script>
+</body>
+</html>
